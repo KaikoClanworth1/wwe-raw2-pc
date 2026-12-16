@@ -1,0 +1,78 @@
+name: Problem report
+description: "Something in the port is wrong: a crash, a picture or sound fault, a control that does not work."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. What makes a fault findable is the game's own **report file**.
+
+        **Make one** with **Options → Report a Problem** in the game, with **F8** at any time, or with **REPORT A PROBLEM** in
+        `WWE RAW 2 Launcher.exe` (also when the game crashed or won't start). You get one file, `RAW2 report <date>.zip`,
+        in the folder `Logs\reports` beside the game.
+
+        There are no saves in it, and your Windows user name and PC name are taken out.
+        Never attach game files or disc images.
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is the problem with?
+      options:
+        - Crash or freeze
+        - Picture
+        - Sound
+        - Controls
+        - Speed
+        - Saves
+        - Movies
+        - Installing (the launcher)
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? What were you doing just before?
+      description: The mode, the kind of match, the wrestlers and the arena help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: repeat
+    attributes:
+      label: Can you make it happen again? How?
+      placeholder: "Every time / sometimes / once. Steps: 1. ... 2. ..."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Port version
+      description: The launcher shows it in its bottom right corner.
+    validations:
+      required: true
+  - type: input
+    id: pc
+    attributes:
+      label: Your PC
+      placeholder: "Windows 11, Ryzen 5 5600, RTX 3060, 16 GB"
+    validations:
+      required: true
+  - type: input
+    id: input
+    attributes:
+      label: Controller or keyboard
+      placeholder: "Xbox Series pad over USB / DualSense over Bluetooth / keyboard and mouse"
+  - type: textarea
+    id: files
+    attributes:
+      label: Report file
+      description: "Drag the `RAW2 report ….zip` in here."
+    validations:
+      required: true
+  - type: checkboxes
+    id: own
+    attributes:
+      label: Before you send
+      options:
+        - label: I use my own copy of the game, and I attached no game files.
+          required: true
