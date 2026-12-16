@@ -53,7 +53,7 @@ All pictures are of this port running, taken by the game and the launcher themse
 <table>
   <tr>
     <td width="50%"><img src="docs/images/launcher-install.png" alt="The launcher: your disc image, where to put the game, INSTALL"></td>
-    <td width="50%"><img src="docs/images/launcher-play.png" alt="The launcher after installing: PLAY"></td>
+    <td width="50%"><img src="docs/images/launcher-play.png" alt="The launcher after installing: PLAY, shortcut, logs, report, repair and the update check"></td>
   </tr>
 </table>
 
@@ -80,7 +80,7 @@ Your disc image is only read, never changed. The launcher checks that it is the 
 - ✅ **PC options in the game's own menu**: *Options → Graphics*, *Overlay*, *Controls* and *Report a Problem*, and *Exit* on the main menu.
 - ✅ **A launcher** that installs, repairs and updates the game, and keeps your saves and settings.
 
-**Planned:** the launcher will look for new versions by itself. That doesn't work yet.
+**Built, but not tried with a real release yet: updates.** When a newer version is out, the launcher says so and shows an **UPDATE** button. Nothing is downloaded until you press it, and only the port's own program files are replaced: your saves, settings and the game's files stay. **Check for updates** looks at once, and you can untick **Look for updates when this opens**. So far this was only tested against a test server on the developer's PC. There is no release yet, so a real download from GitHub is still to be tried.
 
 **Not tested yet.** Almost everything above was checked in automated test runs with a hidden window, the sound off and *simulated* controllers. Still to be tried: real controllers and rumble, play on a real screen, a whole season, a second PC, Windows 10, and AMD or Intel graphics cards.
 
