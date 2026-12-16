@@ -80,6 +80,8 @@ Your disc image is only read, never changed. The launcher checks that it is the 
 - ✅ **PC options in the game's own menu**: *Options → Graphics*, *Overlay*, *Controls* and *Report a Problem*, and *Exit* on the main menu.
 - ✅ **A launcher** that installs, repairs and updates the game, and keeps your saves and settings.
 
+**Planned:** the launcher will look for new versions by itself. That doesn't work yet.
+
 **Not tested yet.** Almost everything above was checked in automated test runs with a hidden window, the sound off and *simulated* controllers. Still to be tried: real controllers and rumble, play on a real screen, a whole season, a second PC, Windows 10, and AMD or Intel graphics cards.
 
 ---
