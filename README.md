@@ -124,6 +124,13 @@ Would you rather do it by hand? **SAVE AS A FILE** in the launcher, **Options �
 
 ---
 
+## Support the project
+
+The port is free and stays free, and supporting it unlocks nothing extra. If you'd like to help anyway:
+[Patreon](https://www.patreon.com/c/KaikoClanworth) · [Ko-fi](https://ko-fi.com/kaikoclanworth) · [PayPal](https://www.paypal.com/donate/?hosted_button_id=MS4C2WC38N3W2)
+
+---
+
 ## Credits
 
 - **KaikoClanworth**: project lead, direction and testing.
