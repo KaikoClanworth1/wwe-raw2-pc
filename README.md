@@ -16,8 +16,8 @@
 > [!IMPORTANT]
 > **There is no game in this repository.** You need your **own copy** of *WWE RAW 2* for the original Xbox, the **European (PAL)** release, as a disc image (`.iso`). The launcher installs the game from it.
 
-> [!WARNING]
-> **In development.** Version 0.1 isn't finished and there is **nothing to download yet**. What you read here is how the port works today, on the developer's PC.
+> [!TIP]
+> **[Download the latest version](../../releases/latest)**. This is an early version: expect faults, and please report them.
 
 ---
 
@@ -44,9 +44,7 @@ All pictures are of this port running, taken by the game and the launcher themse
 
 ## Install in 3 steps
 
-*For when v0.1 is out: there is no download yet.*
-
-1. **Download and unzip.** Put the folder anywhere you like.
+1. **[Download](../../releases/latest) and unzip.** Put the folder anywhere you like.
 2. **Open `WWE RAW 2 Launcher.exe`.** Press **CHOOSE** and pick your own disc image, then **CHANGE** if you want the game in another folder.
 3. **Press INSTALL, then PLAY.**
 
@@ -80,7 +78,7 @@ Your disc image is only read, never changed. The launcher checks that it is the 
 - ✅ **PC options in the game's own menu**: *Options → Graphics*, *Overlay*, *Controls* and *Report a Problem*, and *Exit* on the main menu.
 - ✅ **A launcher** that installs, repairs and updates the game, and keeps your saves and settings.
 
-**Built, but not tried with a real release yet: updates.** When a newer version is out, the launcher says so and shows an **UPDATE** button. Nothing is downloaded until you press it, and only the port's own program files are replaced: your saves, settings and the game's files stay. **Check for updates** looks at once, and you can untick **Look for updates when this opens**. So far this was only tested against a test server on the developer's PC. There is no release yet, so a real download from GitHub is still to be tried.
+**Updates.** When a newer version is out, the launcher says so and shows an **UPDATE** button. Nothing is downloaded until you press it, and only the port's own program files are replaced: your saves, settings and the game's files stay. **Check for updates** looks at once, and you can untick **Look for updates when this opens**.
 
 **Not tested yet.** Almost everything above was checked in automated test runs with a hidden window, the sound off and *simulated* controllers. Still to be tried: real controllers and rumble, play on a real screen, a whole season, a second PC, Windows 10, and AMD or Intel graphics cards.
 
@@ -117,11 +115,12 @@ Each player's buttons and keys can be changed in **Options → Controls**. The F
 
 ## Something wrong?
 
-1. Make a report: **Options → Report a Problem** in the game, **F8** at any time, or **REPORT A PROBLEM** in the launcher (also when the game won't start).
-2. You get **one zip file** with your description and the game's logs. The launcher shows you where it is.
-3. Open an [issue](../../issues/new/choose) and attach that zip.
+1. Open the launcher and press **REPORT A PROBLEM** (also when the game won't start). Say what happened and press **SEND**.
+2. Look under **MY REPORTS** later: answers and questions appear there.
 
-Nothing is sent by itself. The zip has no saves in it, and your Windows user name and PC name are taken out.
+**SUGGEST AN IDEA** works the same way. Nothing is sent before you press SEND, and the form says what goes along. Your saves are never sent, and your Windows user name and PC name are taken out.
+
+Would you rather do it by hand? **SAVE AS A FILE** in the launcher, **Options → Report a Problem** or **F8** in the game make one zip file that you can attach to an [issue](../../issues/new/choose).
 
 ---
 
@@ -137,6 +136,6 @@ Nothing is sent by itself. The zip has no saves in it, and your Windows user nam
 
 This is an unofficial fan project, not affiliated with or endorsed by WWE, Anchor, THQ or Microsoft. *WWE RAW 2*, its logo and all related names, wrestlers and trademarks belong to their owners.
 
-No disc image, game data or game code is in this repository, original or translated. The logo and pictures above identify the game and show the port running; what they show belongs to the game's owners and is not licensed here.
+No disc image, game data or game code is in this repository, original or translated. The program in the [releases](../../releases) contains the game's code, translated for Windows, and none of the disc's pictures, sounds, movies or other data; it does not run without your own disc image. The logo and pictures above identify the game and show the port running; what they show belongs to the game's owners and is not licensed here.
 
-The port's own work is under the [MIT licence](LICENSE). The parts it is built on keep their own licences: xboxrecomp (MIT, with parts from xemu under LGPL-2.1-or-later) and SDL (zlib). Their texts are in [licenses](licenses).
+The port's own work is under the [MIT licence](LICENSE). The parts it is built on keep their own licences: xboxrecomp (MIT, with parts from xemu under LGPL-2.1-or-later) and SDL (zlib). Their texts are in [licenses](licenses). The download has a `Licenses.txt` with those of everything built into it.
