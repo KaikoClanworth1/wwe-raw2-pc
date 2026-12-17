@@ -5,10 +5,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting. What makes a fault findable is the game's own **report file**.
+        Thanks for reporting. The quickest way is **REPORT A PROBLEM**, then **SEND** in the launcher: then you don't need this page.
+        What makes a fault findable is the game's own **report file**.
 
-        **Make one** with **Options → Report a Problem** in the game, with **F8** at any time, or with **REPORT A PROBLEM** in
-        `WWE RAW 2 Launcher.exe` (also when the game crashed or won't start). You get one file, `RAW2 report <date>.zip`,
+        **Make one** with **Options → Report a Problem** in the game, with **F8** at any time, or in
+        `WWE RAW 2 Launcher.exe` with **REPORT A PROBLEM**, then **SAVE AS A FILE** (also when the game crashed or won't start). You get one file, `RAW2 report <date>.zip`,
         in the folder `Logs\reports` beside the game.
 
         There are no saves in it, and your Windows user name and PC name are taken out.
