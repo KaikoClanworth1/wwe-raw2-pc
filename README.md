@@ -109,7 +109,7 @@ In the menus, **Enter**, Space or left click accepts, and **Escape**, Backspace 
 | **F3** | Overlay: off, frame rate, everything |
 | **F8** | Make a problem report |
 
-Each player's buttons and keys can be changed in **Options → Controls**. The F keys are fixed.
+Each player's buttons and keys can be changed in **Options → Controls**. The F keys are fixed. If a wrestler moves by himself, raise **Stick Dead Zone** there.
 
 ---
 
