@@ -14,7 +14,7 @@
 </p>
 
 > [!IMPORTANT]
-> **There is no game in this repository.** You need your **own copy** of *WWE RAW 2* for the original Xbox, the **American (NTSC)** or **European (PAL)** release, as a disc image (`.iso`). The launcher installs the game from it and builds it on your PC.
+> **There is no game in this repository.** You need your **own copy** of *WWE RAW 2* for the original Xbox, the **American (NTSC)** or **European (PAL)** release, as a disc image (`.iso`: a whole-disc dump or an xiso). The launcher installs the game from it and builds it on your PC.
 
 > [!TIP]
 > **[Download the latest version](../../releases/latest)**. This is an early version: expect faults, and please report them.
@@ -77,6 +77,7 @@ Your disc image is only read, never changed. The launcher checks that it is the 
 - ✅ **Every button can be changed**, for each player, and the button pictures in the game follow the device you use.
 - ✅ **PC options in the game's own menu**: *Options → Graphics*, *Overlay*, *Controls* and *Report a Problem*, and *Exit* on the main menu.
 - ✅ **A launcher** that installs, repairs and updates the game, and keeps your saves and settings.
+- ✅ **Saves from an Xbox or xemu** load: put each save's folder (the one holding `raw2user.xsv`) in `XboxData\HardDisk\UDATA\5451000d`. Saves made here don't go back to an Xbox or xemu.
 
 **Updates.** When a newer version is out, the launcher says so and shows an **UPDATE** button. Nothing is downloaded until you press it, and only the port's own program files are replaced (then the launcher builds the game again): your saves, settings and the game's files stay. **Check for updates** looks at once, and you can untick **Look for updates when this opens**.
 
