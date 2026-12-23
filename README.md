@@ -132,6 +132,29 @@ The port is free and stays free, and supporting it unlocks nothing extra. If you
 
 ---
 
+## Source code
+
+Everything the port is made of is in this repository: the port's own code (`port/`), the recompiler and Xbox runtime it is built with (`xboxrecomp/`, vendored from [xboxrecomp](https://github.com/sp00nznet/xboxrecomp) with our changes), and the notes on how it works (`docs/`). The game's code is not: like the launcher, the source turns **your own** copy of the game's program into C on your PC.
+
+| Folder | What |
+|---|---|
+| `port/src/` | the port: graphics, sound, controls, menus, saves, logs and reports (`raw2_*.c`) |
+| `port/launcher/` | the launcher: install from your disc image, update, play |
+| `port/tools/` | translate, build, run, package |
+| `xboxrecomp/` | the recompiler (Python) and the Xbox runtime (C): kernel, D3D8 on Direct3D 11, sound |
+| `docs/` | how each part works and what was checked |
+
+### Building it yourself
+
+You need Windows 10 or 11 (x64), [LLVM](https://github.com/llvm/llvm-project/releases) (clang-cl, installed in `C:\Program Files\LLVM`), [CMake](https://cmake.org/download/), [Ninja](https://github.com/ninja-build/ninja/releases), [Python 3.11](https://www.python.org/downloads/) and Git Bash, and your own WWE RAW 2 disc (European or American).
+
+1. Unpack your disc into `game_files/` with an xiso tool such as [extract-xiso](https://github.com/XboxDev/extract-xiso) (building needs only its `default.xbe`; `run.sh` needs all of it).
+2. Translate it into C: `bash port/tools/regen.sh` (it goes to `port/src/recomp/gen/`, which git ignores; never share it).
+3. Build: `RAW2_NINJA=<path to ninja.exe> bash port/tools/build.sh` (or put ninja on PATH).
+4. For controllers other than Xbox ones, put the x64 `SDL3.dll` from [SDL's releases](https://github.com/libsdl-org/SDL/releases) in `port/redist/` before building.
+
+`port/build/wwe_raw2.exe` is then the game. It reads the disc's files from a `GameData` folder beside it (`wwe_raw2.exe --install <your image.iso>` fills it), or from the folder `RAW2_GAME_DIR` names; `bash port/tools/run.sh <name> <seconds>` starts it that way against `game_files/`. The simplest way to play is still the [release](../../releases), which does all of this for you.
+
 ## Credits
 
 - **KaikoClanworth**: project lead, direction and testing.
@@ -144,6 +167,6 @@ The port is free and stays free, and supporting it unlocks nothing extra. If you
 
 This is an unofficial fan project, not affiliated with or endorsed by WWE, Anchor, THQ or Microsoft. *WWE RAW 2*, its logo and all related names, wrestlers and trademarks belong to their owners.
 
-No disc image, game data or game code is in this repository, original or translated. Since v0.1.1 the [releases](../../releases) hold none of it either: the launcher builds the game on your PC from your own disc image. The logo and pictures above identify the game and show the port running; what they show belongs to the game's owners and is not licensed here.
+No disc image, game data or game code is in this repository, original or translated: the source code here is the port's own and the toolkit's. Since v0.1.1 the [releases](../../releases) hold none of it either: the launcher builds the game on your PC from your own disc image. The logo and pictures above identify the game and show the port running; what they show belongs to the game's owners and is not licensed here.
 
 The port's own work is under the [MIT licence](LICENSE). The parts it is built on keep their own licences: xboxrecomp (MIT, with parts from xemu under LGPL-2.1-or-later) and SDL (zlib). Their texts are in [licenses](licenses). The download has a `Licenses.txt` with those of everything built into it.

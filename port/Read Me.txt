@@ -1,0 +1,46 @@
+WWE RAW 2 for Windows (unofficial port)
+=======================================
+
+A native Windows version of the 2003 Xbox game. It contains nothing of the game, neither its program nor its data:
+you need your own disc image (.iso) of the European (PAL) or the American (NTSC) release: a whole-disc dump or an xiso.
+
+Install
+  1. Unpack the whole download into any folder.
+  2. Start "WWE RAW 2 Launcher.exe", choose your disc image and the folder for the game, and press INSTALL.
+     It copies the game from your disc image and then builds its program for your PC, which takes a few minutes.
+     It needs 2.1 GB. The image is only read, never changed. You can stop and go on later.
+  3. Press PLAY, or use the shortcut on your desktop. The download is no longer needed after that.
+
+  Windows may say that it does not know the program: choose "More info", then "Run anyway".
+
+Needs
+  Windows 10 (version 1903) or 11, 64-bit, and a graphics card with Direct3D 11.
+
+Play
+  Xbox, PlayStation and other controllers work, up to four. Keyboard and mouse work as well.
+  The game's settings are in the game: Options. Alt+Enter or F11 changes between window and full screen.
+  Your saves are in the folder XboxData, beside the game.
+  Saves from an Xbox or xemu work too: put each save's folder (the one holding raw2user.xsv) in
+  XboxData\HardDisk\UDATA\5451000d. Saves made here do not go back to an Xbox or xemu.
+
+If something is wrong
+  Start "WWE RAW 2 Launcher.exe" in the game's folder:
+    REPORT A PROBLEM   sends us what you write, the pictures you choose and, if ticked, the game's logs with a
+                       description of your PC and its settings. The logs name the folder the game is in.
+                       Your saves are never sent, and nothing is sent before you press SEND.
+                       SAVE AS A FILE makes one file instead, which you can send yourself.
+    SUGGEST AN IDEA    sends us an idea, without logs.
+    MY REPORTS         shows what became of them, and lets you answer our questions. The receipts are in
+                       sent_reports.txt in the game's folder: keep that file to yourself.
+    OPEN LOG FOLDER    shows the logs themselves.
+    REPAIR             checks all of the game's files, and copies or builds damaged and missing ones again.
+
+Update
+  The launcher in the game's folder looks on GitHub for a newer version when it opens. If there is one it shows
+  UPDATE: press it, and only the programs are replaced; then the game is built again, a few minutes. Your saves, settings and the game's files stay. Nothing is
+  downloaded before you press it, and nothing about you or your PC is sent. Untick "Look for updates when this
+  opens" if you do not want it to look. The game itself never uses the internet.
+  By hand: unpack the new download, start its launcher and press UPDATE.
+
+Remove
+  Delete the game's folder and the shortcut. The port puts nothing anywhere else.

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "WWE RAW 2 PC Port",
+  "repo": "KaikoClanworth1/wwe-raw2-pc",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your WWE RAW 2 (2003) disc for the original Xbox, American or European: a disc image (.iso)",
+      "role": "game",
+      "formats": [
+        { "type": "file", "extensions": ["iso", "xiso"] }
+      ]
+    }
+  ],
+  "prepare": {
+    "program": ["WWE RAW 2 Launcher.exe"],
+    "args": ["--prepare", "--to", "{data}/Game", "--game={input:game}"],
+    "label": "Copying the game from your disc and building it for this PC (a few minutes)",
+    "done": ["{data}/Game/raw2_game.txt", "{data}/Game/raw2_game.dll", "{data}/Game/GameData/default.xbe"],
+    "keeps_copy": true
+  },
+  "start": {
+    "program": ["WWE RAW 2 Launcher.exe"],
+    "args": ["--play", "{data}/Game"]
+  },
+  "saves": ["{data}/Game/XboxData/HardDisk", "{data}/Game/raw2_settings.ini"],
+  "folders": {
+    "game": [{ "path": "{data}/Game" }],
+    "saves": [{ "path": "{data}/Game/XboxData/HardDisk" }],
+    "logs": [{ "path": "{data}/Game/Logs" }],
+    "reports": [{ "path": "{data}/Game/Logs/reports" }]
+  },
+  "exit_codes": {
+    "2": "That file is not an Xbox disc image. Choose the .iso of your WWE RAW 2 disc.",
+    "3": "That is another game, or a release of WWE RAW 2 that this port does not know. It needs the American or the European disc.",
+    "4": "Windows does not let the game be written to that folder.",
+    "5": "There is not enough room on that drive. The game needs 2.1 GB.",
+    "7": "The disc image is damaged or incomplete. Make it from your disc again.",
+    "8": "The game is running. Close it first.",
+    "9": "Some of the game's files are missing. Choose your disc image again.",
+    "10": "The download is incomplete. Install the port again.",
+    "11": "Building the game failed. Set it up again: it goes on from where it stopped. The details are in Logs/install.txt."
+  },
+  "looks": {
+    "graphics": "d3d11"
+  },
+  "actions": [
+    { "id": "saves", "label": "Saves", "help": "Your saved games.", "open": "saves" },
+    { "id": "reports", "label": "Problem reports", "help": "Files made with Report a Problem or F8.", "open": "reports" }
+  ]
+}

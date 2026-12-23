@@ -1,0 +1,3 @@
+/* from CMakeLists.txt */
+#define RAW2_VERSION "@RAW2_VERSION@"
+#define RAW2_VERSION_NUMBERS @RAW2_VERSION_COMMAS@,0

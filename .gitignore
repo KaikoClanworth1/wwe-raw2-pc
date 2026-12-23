@@ -1,0 +1,24 @@
+# No game material, no translated game code, no build output
+/Iso/
+/Game/
+/game_files/
+/dist/
+/port/build/
+/port/runs/
+/port/src/recomp/
+/port/.game.slot*
+/port/.build.lock
+/xboxrecomp/game_files/
+/xboxrecomp/tools/**/output/
+__pycache__/
+*.xbe
+*.iso
+*.fpk
+*.xmv
+*.exe
+*.dll
+*.pdb
+/work_*/
+/.area.lock/
+/port/redist/*.dll
+/port/tools/ninja.path

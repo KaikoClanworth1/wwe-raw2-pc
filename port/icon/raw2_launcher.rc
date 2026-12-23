@@ -1,0 +1,5 @@
+#include "raw2_version.h"
+#define RAW2_WHAT "WWE RAW 2 Launcher"
+#define RAW2_FILE "WWE RAW 2 Launcher.exe"
+#include "raw2_rc.inc"
+1 24 "raw2_launcher.manifest"
