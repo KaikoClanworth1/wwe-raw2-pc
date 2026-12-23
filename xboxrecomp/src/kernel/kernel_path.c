@@ -466,6 +466,24 @@ void xbox_path_add_overlay(const wchar_t *dir)
     }
 }
 
+/* A game file (path under the game folder) found in an overlay: that one, the last added first. */
+static void from_overlay(const WCHAR *rest, WCHAR *out, DWORD n)
+{
+    int k;
+    if (!s_overlay_count)
+        return;
+    while (*rest == L'\\') rest++;
+    for (k = s_overlay_count - 1; k >= 0; k--) {
+        WCHAR alt[MAX_PATH];
+        swprintf_s(alt, MAX_PATH, L"%s\\%s", s_overlay[k], rest);
+        if (GetFileAttributesW(alt) != INVALID_FILE_ATTRIBUTES) {
+            if (xbox_io_log()) fprintf(stderr, "  [PATH]   from mod: %S\n", alt);
+            wcscpy_s(out, n, alt);
+            return;
+        }
+    }
+}
+
 BOOL xbox_translate_path(const char* xbox_path, xbox_host_char* host_path_buf, DWORD buf_size)
 {
     const char*  remainder = NULL;
@@ -552,8 +570,10 @@ translate:
                 if (*r && (a == INVALID_FILE_ATTRIBUTES || (a & FILE_ATTRIBUTE_DIRECTORY))) {
                     WCHAR alt[MAX_PATH];
                     swprintf_s(alt, MAX_PATH, L"%s\\%s", s_game_dir, r);
-                    if (GetFileAttributesW(alt) != INVALID_FILE_ATTRIBUTES)
+                    if (GetFileAttributesW(alt) != INVALID_FILE_ATTRIBUTES) {
                         wcscpy_s(host_path_buf, buf_size, alt);
+                        from_overlay(r, host_path_buf, buf_size);   /* the disc's file: a mod's comes first */
+                    }
                 }
             }
 
@@ -565,18 +585,8 @@ translate:
             swprintf_s(host_path_buf, buf_size, L"%s\\%s", base_dir, remainder_wide);
             if (base_dir == s_hdd_dir)
                 SHCreateDirectoryExW(NULL, s_hdd_dir, NULL);   /* (RECOMP_LAZY_DIRS: made on use) */
-            if (base_dir == s_game_dir && remainder_wide[0]) {
-                int k;
-                for (k = s_overlay_count - 1; k >= 0; k--) {
-                    WCHAR alt[MAX_PATH];
-                    swprintf_s(alt, MAX_PATH, L"%s\\%s", s_overlay[k], remainder_wide);
-                    if (GetFileAttributesW(alt) != INVALID_FILE_ATTRIBUTES) {
-                        fprintf(stderr, "  [PATH]   from mod: %S\n", alt);
-                        wcscpy_s(host_path_buf, buf_size, alt);
-                        break;
-                    }
-                }
-            }
+            if (base_dir == s_game_dir && remainder_wide[0])
+                from_overlay(remainder_wide, host_path_buf, buf_size);
         }
 
         /* An empty remainder means the title opened the device itself, so

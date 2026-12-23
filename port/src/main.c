@@ -225,6 +225,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
         extern void xbox_path_init(const char *game_dir, const char *save_dir);
         xbox_path_init(YOUR_GAME_DIR, g_save_dir);
         { void raw2_movie_boot(void); raw2_movie_boot(); }      /* no second copy of the disc (raw2_movie.c) */
+        { void raw2_music_boot(const char *); raw2_music_boot(YOUR_GAME_DIR); }   /* the player's own songs (raw2_music.c) */
     }
 
     /* Step 5: Initialize kernel bridge (thunk table in Xbox memory) */

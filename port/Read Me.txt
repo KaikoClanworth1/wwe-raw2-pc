@@ -23,6 +23,13 @@ Play
   Saves from an Xbox or xemu work too: put each save's folder (the one holding raw2user.xsv) in
   XboxData\HardDisk\UDATA\5451000d. Saves made here do not go back to an Xbox or xemu.
 
+Your own music
+  Put a song in the folder Music, beside the game, named after the track it replaces: em_rock.mp3 plays for
+  The Rock's entrance, wwesong15.flac in the Exhibition menu. Music\Tracks.txt lists every name. MP3, M4A, WMA,
+  FLAC and WAV play. The game makes each song ready the next time it starts (a moment a song, once) and plays it
+  over and over where the game's own would loop. Delete the song to have the game's own again. A created wrestler
+  uses one of the wrestlers' themes, so a song for that theme plays for both.
+
 If something is wrong
   Start "WWE RAW 2 Launcher.exe" in the game's folder:
     REPORT A PROBLEM   sends us what you write, the pictures you choose and, if ticked, the game's logs with a

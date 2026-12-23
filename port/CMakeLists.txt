@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.20)
 #   wwe_raw2        the game (src/ + the translated code, src/recomp/gen/)
 #   raw2_launcher   "WWE RAW 2 Launcher.exe" (launcher/): installs the game from the player's own disc image, Play
 project(wwe_raw2 C CXX)
-set(RAW2_VERSION "0.1.4")                            # the port's version, written only here: three numbers, only ever up
+set(RAW2_VERSION "0.1.5")                            # the port's version, written only here: three numbers, only ever up
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")      # no Visual C++ runtime to install
@@ -33,7 +33,7 @@ add_executable(wwe_raw2 WIN32
     src/main.c src/recomp_manual.c src/raw2_boot.c src/raw2_stubs.c src/raw2_game.c
     src/raw2_install.c src/raw2_disc.c src/raw2_gamecode.c icon/raw2_game.rc
     src/raw2_save_sign.c
-    src/raw2_log_windows.c
+    src/raw2_log_windows.c src/raw2_music.c
     src/raw2_settings.c src/raw2_console.c src/raw2_log.c src/raw2_trail.c src/raw2_mem.c src/raw2_report_crash.c
     src/raw2_report_stack.c src/raw2_report.c src/raw2_report_message.c src/raw2_reportzip.c
     src/raw2_audio.c src/raw2_audio_dsound.c
@@ -51,7 +51,7 @@ target_compile_definitions(wwe_raw2 PRIVATE RAW2_GRAPHICS=1)
 target_compile_options(wwe_raw2 PRIVATE "$<$<COMPILE_LANGUAGE:C>:/FI${XBOXRECOMP_DIR}/src/kernel/xbox_print.h>")
 set_source_files_properties(src/raw2_reportzip.c PROPERTIES COMPILE_DEFINITIONS XBOX_PRINT_NO_MACRO)
 target_link_options(wwe_raw2 PRIVATE /MAP:wwe_raw2.map /PDBALTPATH:wwe_raw2.pdb)     # for port/tools/report_symbols.py
-target_link_libraries(wwe_raw2 PRIVATE raw2_recomp xbox_kernel d3d11 dxgi dxguid xinput winmm dbghelp pdh shell32 ole32 user32 gdi32 comdlg32 comctl32 advapi32 wevtapi)
+target_link_libraries(wwe_raw2 PRIVATE raw2_recomp xbox_kernel d3d11 dxgi dxguid xinput winmm dbghelp pdh shell32 ole32 user32 gdi32 comdlg32 comctl32 advapi32 wevtapi mfplat mfreadwrite mfuuid)
 # SDL3.dll (zlib licence) is not in the repository: put the x64 one from github.com/libsdl-org/SDL/releases in redist/
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/redist/SDL3.dll)
     add_custom_command(TARGET wwe_raw2 POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CMAKE_CURRENT_SOURCE_DIR}/redist/SDL3.dll $<TARGET_FILE_DIR:wwe_raw2>)

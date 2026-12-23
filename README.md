@@ -77,6 +77,7 @@ Your disc image is only read, never changed. The launcher checks that it is the 
 - ✅ **Every button can be changed**, for each player, and the button pictures in the game follow the device you use.
 - ✅ **PC options in the game's own menu**: *Options → Graphics*, *Overlay*, *Controls* and *Report a Problem*, and *Exit* on the main menu.
 - ✅ **A launcher** that installs, repairs and updates the game, and keeps your saves and settings.
+- ✅ **Your own music**: put a song in the `Music` folder beside the game, named after the track it replaces (`em_rock.mp3` for The Rock's entrance), and it plays in its place. `Music\Tracks.txt` lists every name. MP3, M4A, WMA, FLAC and WAV.
 - ✅ **Saves from an Xbox or xemu** load: put each save's folder (the one holding `raw2user.xsv`) in `XboxData\HardDisk\UDATA\5451000d`. Saves made here don't go back to an Xbox or xemu.
 
 **Updates.** When a newer version is out, the launcher says so and shows an **UPDATE** button. Nothing is downloaded until you press it, and only the port's own program files are replaced (then the launcher builds the game again): your saves, settings and the game's files stay. **Check for updates** looks at once, and you can untick **Look for updates when this opens**.
