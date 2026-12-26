@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.20)
 #   wwe_raw2        the game (src/ + the translated code, src/recomp/gen/)
 #   raw2_launcher   "WWE RAW 2 Launcher.exe" (launcher/): installs the game from the player's own disc image, Play
 project(wwe_raw2 C CXX)
-set(RAW2_VERSION "0.1.5")                            # the port's version, written only here: three numbers, only ever up
+set(RAW2_VERSION "0.1.6")                            # the port's version, written only here: three numbers, only ever up
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")      # no Visual C++ runtime to install
@@ -43,7 +43,7 @@ add_executable(wwe_raw2 WIN32
     src/raw2_movie.c src/raw2_movie_xmv.c
     src/raw2_native_vis.c
     src/raw2_native_perf.c src/raw2_native_lib.c
-    src/raw2_options.c src/raw2_menu.c src/raw2_menu_tables.c src/raw2_menu_plate.c
+    src/raw2_options.c src/raw2_menu.c src/raw2_menu_tables.c src/raw2_menu_plate.c src/raw2_menu_credit.c
     src/raw2_window.c src/raw2_frame.c src/raw2_profile.c)
 target_include_directories(wwe_raw2 PRIVATE src ${GEN} ${GEN}/.. ${XBOXRECOMP_DIR}/include ${XBOXRECOMP_DIR}/src ${XBOXRECOMP_DIR}/src/gpu ${XBOXRECOMP_DIR}/src/d3d ${XBOXRECOMP_DIR}/src/audio ${XBOXRECOMP_DIR}/src/input)
 target_compile_definitions(wwe_raw2 PRIVATE RAW2_GRAPHICS=1)

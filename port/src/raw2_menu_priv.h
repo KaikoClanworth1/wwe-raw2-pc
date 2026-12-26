@@ -31,6 +31,8 @@ void menu_plates_begin(void);
 void menu_plates_end(void);
 /* a texture is being set during it: the texture object to use instead */
 uint32_t menu_plate_texture(uint32_t texture, uint32_t stage);
+/* raw2_menu_credit.c: who made the port, drawn as the last thing of the main menu page (ecx) */
+void menu_credit_draw(void);
 #define MAIN_ENTRIES 13                 /* the game's twelve and EXIT */
 
 #endif

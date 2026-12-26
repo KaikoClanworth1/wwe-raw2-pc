@@ -536,8 +536,14 @@ static void turn_over(void)
 }
 static void page_onward(void)   { if (kind_of(g_ecx)) turn_over(); else sub_00101290(); }
 static void page_come_back(void) { if (kind_of(g_ecx)) { s_page_open = 1; show_values(g_ecx, kind_of(g_ecx)); turn_over(); } else sub_00101450(); }
+/* The front end draws its texts, then asks the page shown to draw its own (method +58): the main menu has nothing
+ * there, the empty method many classes share. Its call is known by the address it returns to. */
+#define EMPTY_METHOD 0x000D3700u
+#define PAGE_DRAWN   0x000CD48Cu
+#define MAIN_CLASS   0x00249230u
 void (*raw2_menu_lookup(uint32_t va))(void)
 {
+    if (va == EMPTY_METHOD && MEM32(g_esp) == PAGE_DRAWN && MEM32(g_ecx) == MAIN_CLASS) return menu_credit_draw;
     return va == 0x00101290u ? page_onward : va == 0x00101450u ? page_come_back : NULL;
 }
 

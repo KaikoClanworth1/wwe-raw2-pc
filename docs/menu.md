@@ -7,6 +7,7 @@ Files: `port/src/raw2_menu*.c`, `raw2_options.c/.h`, `raw2_settings.c/.h`.
 | Where | What |
 |---|---|
 | Main menu | **EXIT**, a thirteenth metal plate between SAVE & LOAD and QUICK START. A asks "Are you sure you want to exit the game?" in the game's own dialog; Yes is `raw2_quit()` |
+| Main menu, bottom right | **By Kaiko Clanworth**, small, under the ACCEPT / BACK bar. No line of the menu: nothing selects it |
 | OPTIONS | the game's GAME OPTIONS and SCREEN OPTIONS, then **GRAPHICS**, **OVERLAY**, **CONTROLS**, **REPORT A PROBLEM** |
 | GRAPHICS | display mode, resolution, VSync, picture, anti-aliasing, render scale, texture filtering, brightness, TV border, colour range, default settings |
 | OVERLAY | FPS, frame time, CPU, GPU, memory, input, corner, size, default settings |
@@ -50,6 +51,13 @@ The plates of the main menu are pictures (`Plate0000..0011`), picked through a t
 `sub_00174AD0`. While it runs, the texture calls (`sub_00178BA0`) are counted and the right one of thirteen is given. The thirteenth is
 made on the player's PC when the menu is first drawn (`raw2_menu_plate.c`): the bare metal from all twelve, the letters from THEATER,
 EXHIBITION and OPTIONS, colour and relief. No picture is shipped.
+
+## The credit
+
+`raw2_menu_credit.c`: a text object of the game's own (`sub_00141700`, `141A50`; font `Type3`), made when the main menu is first drawn and
+drawn by the game's `sub_00143C10` each frame that the main menu is the page shown. The hook is the page's empty drawing method (`+58`),
+known by its class (`249230`) and return address (`CD48C`) in `raw2_menu_lookup`, so no regen. `RAW2_MENU_CREDIT=x,y,w,h,space` tries another
+place (0,0 is the middle, y upwards, one unit is about 1.06 pixels of 640x480); `RAW2_MENU_PC=0` leaves it out.
 
 ## Adding an option
 
