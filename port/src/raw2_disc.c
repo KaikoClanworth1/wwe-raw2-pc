@@ -10,7 +10,12 @@
 /* The European and the American disc: the same files, byte for byte, but for default.xbe, and that differs in its header only
  * (region, signature, dates): its code and data are the same, so one build of this port plays both (compared 17 Dec 2026).
  * default.xbe is recognised by raw2_xbe_is_ours, not by the list's checksum. */
-static const uint64_t k_body = 0xD468B93C8ED40585ull;     /* FNV-1a of default.xbe from 0x1000 to its end */
+static const uint64_t k_body = 0xD468B93C8ED40585ull;     /* FNV-1a of default.xbe from 0x1000 to its end (disc_byte) */
+/* One byte of the code has two right values. The disc as it was pressed has 7D ("jge") at the end of the start's check that a real
+ * disc is in the drive; the tools that make an xiso (extract-xiso and others) write EB ("jmp") there, and both images this port was
+ * made from came that way. An untouched dump has 7D: it is read as EB, here and by translate.py, so both are the same game. */
+#define MEDIA_CHECK 0x13F32Cu
+static uint8_t disc_byte(const uint8_t *b, size_t i) { return i == MEDIA_CHECK && b[i] == 0x7D ? 0xEB : b[i]; }
 static const uint64_t k_sections = 0xDB76C3D743CA8776ULL;     /* FNV-1a of its section table */
 static const uint64_t k_base[] = { 0, 0xFD90, 0x30600, 0x0FD90000, 0x18300000 };   /* where the game partition starts */
 
@@ -364,7 +369,7 @@ int raw2_xbe_is_ours(const void *p, size_t n)
     };
     const uint8_t *b = (const uint8_t *)p;
     uint64_t h = 1469598103934665603ull;
-    uint32_t v, region;
+    uint32_t v, region, version;
     size_t i;
     if (n != 2596864 || memcmp(b, "XBEH", 4)) return 0;
     for (i = 0; i < sizeof k_fields / sizeof k_fields[0]; i++) {
@@ -374,12 +379,14 @@ int raw2_xbe_is_ours(const void *p, size_t n)
     for (i = 0x36C; i < 0x36C + 14 * 56; i++) h = (h ^ b[i]) * 1099511628211ull;     /* the section table */
     if (h != k_sections) return 0;
     h = 1469598103934665603ull;
-    for (i = 0x1000; i < n; i++) h = (h ^ b[i]) * 1099511628211ull;
+    for (i = 0x1000; i < n; i++) h = (h ^ disc_byte(b, i)) * 1099511628211ull;
     if (h != k_body) return 0;
     memcpy(&v, b + 0x180 + 8, 4);                                       /* the certificate's title id */
     memcpy(&region, b + 0x180 + 0xA0, 4);
+    memcpy(&version, b + 0x180 + 0xAC, 4);
     if (v != 0x5451000D) return 0;
-    return (region & 1) && !(region & 4) ? RAW2_USA : RAW2_EUROPE;     /* (1 North America, 4 Europe) */
+    if ((region & 1) && (region & 4)) return version == 1 ? RAW2_USA : RAW2_EUROPE;    /* (a tool opened it to all regions: the American disc is version 1, the European 2) */
+    return region & 1 ? RAW2_USA : RAW2_EUROPE;                         /* (1 North America, 4 Europe) */
 }
 
 /* Why raw2_xbe_is_ours said no, in a short line for the launcher's message and Logs\install.txt: sizes, header fields and which
@@ -422,7 +429,7 @@ void raw2_xbe_why(const void *p, size_t n, char *out, int len)
         memcpy(&raw, e + 12, 4); memcpy(&rsz, e + 16, 4); memcpy(&na, e + 20, 4);
         if (na - base < n) for (j = 0; j < sizeof name - 1 && na - base + j < n && b[na - base + j] >= 0x20 && b[na - base + j] < 0x7F; j++) name[j] = (char)b[na - base + j];
         if ((uint64_t)raw + rsz > n) { PUT(" %s(cut)", name); continue; }
-        for (j = raw; j < (size_t)raw + rsz; j++) h = (h ^ b[j]) * 1099511628211ull;
+        for (j = raw; j < (size_t)raw + rsz; j++) h = (h ^ disc_byte(b, j)) * 1099511628211ull;
         for (s = 0; s < (int)(sizeof k_sec / sizeof k_sec[0]); s++)
             if (!strcmp(name, k_sec[s].name)) { known = 1; if (h != k_sec[s].fnv) PUT(" %s", name); }
         if (!known) { PUT(" +%s", name); other++; }

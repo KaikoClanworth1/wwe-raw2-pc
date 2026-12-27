@@ -77,6 +77,18 @@ def recompile(xbe, work, part=None, jobs=1, say=None):
     main.main()
 
 
+def as_translated(xbe, work):
+    """An untouched dump has 7D in the start's disc check where an xiso tool writes EB (raw2_disc.c, MEDIA_CHECK). The port
+    was made and tested with EB: such a program is translated from a copy with that byte, so every player gets the same code."""
+    b = bytearray(open(xbe, 'rb').read())
+    if b[0x13F325:0x13F32D] != bytes.fromhex('e8cafdffff85c07d'): return xbe
+    b[0x13F32C] = 0xEB
+    p = os.path.join(work, 'default.xbe')
+    with open(p, 'wb') as h: h.write(b)
+    print('an untouched dump: the disc check as in an xiso', flush=True)
+    return p
+
+
 def main():
     a = sys.argv[1:]
     opt = {}
@@ -95,6 +107,7 @@ def main():
         try:
             with zipfile.ZipFile(mapzip) as z:
                 for n in MAP + ('found.json', 'manual_functions.json'): open(os.path.join(work, 'map', n), 'wb').write(z.read(n))
+            xbe = as_translated(xbe, work)
             total = len(json.load(open(os.path.join(work, 'map', MAP[0]))))
             jobs = max(1, int(opt.get('--jobs') or os.cpu_count() or 1))
             flags = [x for x, on in (('-I', sys.flags.isolated), ('-B', sys.flags.dont_write_bytecode)) if on]

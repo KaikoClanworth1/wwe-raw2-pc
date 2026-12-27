@@ -50,7 +50,10 @@ dates, build path): **code and data are the same**. So one port plays both, save
 the first 0x1000 bytes, the section table and the header fields the loader reads; the region comes from the certificate. A raw whole-disc dump
 of an American disc had a header neither image here has (GitHub issue 1, 17 Dec 2026): checked with a 7.8 GB stand-in (the game at 0x18300000,
 another signature, date and version): installed, built, the game started ("American"). Japanese: not known, never seen.
-The player's raw dump was still refused by 0.1.3, so its code differs too. Since 0.1.4 a refused RAW 2 disc says what differs, on the
+The player's raw dump was still refused by 0.1.3, as one byte of its code differs too (found 27 Dec 2026): file offset 0x13F32C, in `XapiInitProcess`'s
+check for a real disc, is 7D (`jge`) on the pressed disc and EB (`jmp`) in an image made by an xiso tool such as extract-xiso. Both images here are of
+the second kind: their `.text` does not match the SHA-1 in the program's own section table, and does with 7D. Both are accepted now; `translate.py`
+translates from a copy with EB, so the code is the same for all. An image opened to all regions by a tool is named by its version (1 American, 2 European). Since 0.1.4 a refused RAW 2 disc says what differs, on the
 screen and in `Logs\install.txt` when the folder is there (`raw2_xbe_why`: sizes, header fields, section names; nothing of the game).
 
 ## Saves from a console

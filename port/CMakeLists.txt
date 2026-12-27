@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.20)
 #   wwe_raw2        the game (src/ + the translated code, src/recomp/gen/)
 #   raw2_launcher   "WWE RAW 2 Launcher.exe" (launcher/): installs the game from the player's own disc image, Play
 project(wwe_raw2 C CXX)
-set(RAW2_VERSION "0.1.6")                            # the port's version, written only here: three numbers, only ever up
+set(RAW2_VERSION "0.1.7")                            # the port's version, written only here: three numbers, only ever up
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")      # no Visual C++ runtime to install
