@@ -9,7 +9,7 @@ Files: `port/src/raw2_menu*.c`, `raw2_options.c/.h`, `raw2_settings.c/.h`.
 | Main menu | **EXIT**, a thirteenth metal plate between SAVE & LOAD and QUICK START. A asks "Are you sure you want to exit the game?" in the game's own dialog; Yes is `raw2_quit()` |
 | Main menu, bottom right | **By Kaiko Clanworth**, small, under the ACCEPT / BACK bar. No line of the menu: nothing selects it |
 | OPTIONS | the game's GAME OPTIONS and SCREEN OPTIONS, then **GRAPHICS**, **OVERLAY**, **CONTROLS**, **REPORT A PROBLEM** |
-| GRAPHICS | display mode, resolution, VSync, picture, anti-aliasing, render scale, texture filtering, brightness, TV border, colour range, default settings |
+| GRAPHICS | display mode, resolution, VSync, picture, anti-aliasing, render scale, texture filtering, brightness, TV border, colour range, blood, default settings |
 | OVERLAY | FPS, frame time, CPU, GPU, memory, input, corner, size, default settings |
 | CONTROLS | PLAYER 1 to 4: what each plays with; PLAYER 1 to 4 BUTTONS: that player's page of buttons (A: press a button / clear); default settings |
 | REPORT A PROBLEM | kind of problem, details typed on the keyboard, SAVE REPORT, then where the report is |

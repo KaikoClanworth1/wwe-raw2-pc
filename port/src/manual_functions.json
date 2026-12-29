@@ -129,5 +129,8 @@
   "0x001A26E0": "wrap:D3DDevice_SetStreamSource_001A26E0",
   "0x001B35A6": "D3DXMatrixTranslation_001B35A6",
   "0x001A05A0": "D3DDevice_GetViewportOffsetAndScale_001A05A0",
-  "0x0014B645": "wrap:XCalculateSignatureEnd_0014B645"
+  "0x0014B645": "wrap:XCalculateSignatureEnd_0014B645",
+  "0x000BE200": "wrap:sub_000BE200",
+  "0x00169570": "wrap:sub_00169570",
+  "0x00170470": "wrap:sub_00170470"
 }

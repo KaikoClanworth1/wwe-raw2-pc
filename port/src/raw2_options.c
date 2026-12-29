@@ -36,6 +36,7 @@ static const raw2_option s_opt[] = {
       "Brightness on this PC. 100 is the original.", 100, NULL, 0, 50, 150 },
     { GFX, "display", "border", "TV BORDER", "Black edge that a television would hide.", 0, CH(c_border) },
     { GFX, "display", "full_range", "COLOUR RANGE", "Full is right for a PC screen.", 1, CH(c_range) },
+    { GFX, "game", "blood", "BLOOD", "Hard hits to the head can draw blood.", 0, CH(c_onoff) },
 
     { OVL, "overlay", "fps", "FPS", "Show the frames drawn each second.", 0, CH(c_onoff) },
     { OVL, "overlay", "frametime", "FRAME TIME", "Show how long each frame takes.", 0, CH(c_onoff) },
